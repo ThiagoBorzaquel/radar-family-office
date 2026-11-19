@@ -1,6 +1,6 @@
 name: Atualizar e publicar
 on:
-  schedule: [{cron: "*/10 * * * *"}]   # a cada 10 min (o GitHub pode atrasar alguns minutos)
+  schedule: [{cron: "0 * * * *"}]   # a cada hora (o GitHub pode atrasar alguns minutos)
   push: {branches: [main]}
   workflow_dispatch:
 permissions: {contents: read, pages: write, id-token: write}
@@ -19,3 +19,16 @@ jobs:
         with: {path: _site}
       - id: d
         uses: actions/deploy-pages@v4
+      - name: Publicar na Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::notice::Deploy da Vercel ignorado. Configure VERCEL_TOKEN, VERCEL_ORG_ID e VERCEL_PROJECT_ID nos secrets do GitHub."
+            exit 0
+          fi
+          cd _site
+          npx --yes vercel@latest link --yes --project "$VERCEL_PROJECT_ID" --scope "$VERCEL_ORG_ID" --token "$VERCEL_TOKEN"
+          npx --yes vercel@latest deploy --prod --yes --scope "$VERCEL_ORG_ID" --token "$VERCEL_TOKEN"
