@@ -23,6 +23,7 @@ header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px 
 .top{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}.logo{font-weight:800;font-size:19px;font-family:Georgia,serif}.logo b{color:var(--ac)}
 .sp{flex:1}.st{font-size:12px;color:var(--mu)}button,input{font:inherit;color:var(--tx)}
 .btn{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;cursor:pointer}
+.buy{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700;white-space:nowrap}.buy:hover{filter:brightness(.92)}
 nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px}nav button{white-space:nowrap;background:none;border:1px solid var(--bd);border-radius:99px;padding:5px 13px;cursor:pointer}
 nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 h1{font:700 26px Georgia,serif;margin:18px 0 0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:22px 0 10px}
@@ -41,7 +42,7 @@ footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
 <body>
 <header><div class="w">
  <div class="top"><span class="logo">🏛️ Radar <b>Family Office</b></span><span class="sp"></span>
-  <span class="st" id="st">carregando…</span><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div>
+  <span class="st" id="st">carregando…</span><a class="btn buy" href="https://livrofamilyoffices.com.br/" target="_blank" rel="noopener noreferrer">Comprar o livro ↗</a><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div>
  <nav id="nav"></nav>
 </div></header>
 <main class="w">
