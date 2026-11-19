@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar Family Office — Notícias e informações sobre family offices no Brasil e no mundo</title>
+<title id="page-title">Radar Family Office — Notícias e informações sobre family offices no Brasil e no mundo</title>
 <meta name="description" content="Notícias, sucessão patrimonial, offshore, investimentos e glossário sobre family offices. Fontes públicas, atualizado a cada 10 minutos.">
 <meta name="keywords" content="family office, multi family office, holding familiar, sucessão patrimonial, offshore, gestão patrimonial, Lei 14.754">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Radar Family Office"><meta property="og:description" content="Notícias e informações sobre family offices, sucessão, offshore e investimentos.">
 <meta property="og:url" content="https://thiagoborzaquel.github.io/radar-family-office/"><meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Family Office","url":"https://thiagoborzaquel.github.io/radar-family-office/","inLanguage":"pt-BR","description":"Agregador de notícias e informações sobre family offices com fontes públicas."}</script>
+<script id="structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Family Office","url":"https://thiagoborzaquel.github.io/radar-family-office/","inLanguage":"pt-BR","description":"Agregador de notícias e informações sobre family offices com fontes públicas."}</script>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--tx:#17202e;--mu:#6a7384;--bd:#e2ddd2;--up:#0a8f4e;--dn:#c8323f;--ac:#8a6a1f}
 :root[data-theme=dark]{--bg:#0c1522;--card:#131f31;--tx:#eaeef5;--mu:#93a0b6;--bd:#24334b;--up:#2ed17f;--dn:#ff5d6c;--ac:#d9b45a}
@@ -23,7 +23,11 @@ header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px 
 .top{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}.logo{font-weight:800;font-size:19px;font-family:Georgia,serif}.logo b{color:var(--ac)}
 .sp{flex:1}.st{font-size:12px;color:var(--mu)}button,input{font:inherit;color:var(--tx)}
 .btn{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;cursor:pointer}
-.buy{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700;white-space:nowrap}.buy:hover{filter:brightness(.92)}
+.buy{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700;white-space:nowrap}.buy:hover{filter:brightness(.92)}:root[data-theme=dark] .buy{color:#17202e}
+select.btn{font-size:13px}
+.lang-switch{display:flex;gap:3px;padding:2px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.lang-switch button{border:0;background:transparent;border-radius:6px;padding:4px 7px;cursor:pointer;color:var(--mu);font:600 12px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.lang-switch button.active{background:var(--ac);color:var(--tx)}
 nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px}nav button{white-space:nowrap;background:none;border:1px solid var(--bd);border-radius:99px;padding:5px 13px;cursor:pointer}
 nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 h1{font:700 26px Georgia,serif;margin:18px 0 0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:22px 0 10px}
@@ -42,62 +46,149 @@ footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
 <body>
 <header><div class="w">
  <div class="top"><span class="logo">🏛️ Radar <b>Family Office</b></span><span class="sp"></span>
-  <span class="st" id="st">carregando…</span><a class="btn buy" href="https://livrofamilyoffices.com.br/" target="_blank" rel="noopener noreferrer">Comprar o livro ↗</a><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div>
+  <span class="st" id="st">carregando…</span><div class="lang-switch" id="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt-BR" aria-pressed="true" title="Português do Brasil">🇧🇷 PT</button><button type="button" data-lang="en" aria-pressed="false" title="English">🇺🇸 EN</button></div><a class="btn buy" id="book" href="https://livrofamilyoffices.com.br/" target="_blank" rel="noopener noreferrer">Comprar o livro ↗</a><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div>
  <nav id="nav"></nav>
 </div></header>
 <main class="w">
- <h1>Family offices: notícias e inteligência patrimonial</h1>
- <p class="st">Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 10 minutos.</p>
+ <h1 data-i18n="heading">Family offices: notícias e inteligência patrimonial</h1>
+ <p class="st" data-i18n="intro">Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 10 minutos.</p>
  <div class="cols">
-  <section><h2>Notícias</h2><input type="search" id="q" placeholder="Buscar (ex.: holding, trust, private equity)…" aria-label="Buscar"><div class="news" id="nw"></div></section>
+  <section><h2 data-i18n="newsHeading">Notícias</h2><input type="search" id="q" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchLabel" placeholder="Buscar (ex.: holding, trust, private equity)…" aria-label="Buscar"><div class="news" id="nw"></div></section>
   <aside>
-   <h2>Juros e câmbio · Banco Central</h2><div class="box mk" id="mc"></div>
-   <h2>Mercado · referência de alocação</h2><div class="box mk" id="mk"></div>
+   <h2 data-i18n="macroHeading">Juros e câmbio · Banco Central</h2><div class="box mk" id="mc"></div>
+   <h2 data-i18n="marketHeading">Mercado · referência de alocação</h2><div class="box mk" id="mk"></div>
   </aside>
  </div>
- <h2 id="glossario">Glossário essencial</h2>
+ <h2 id="glossario" data-i18n="glossaryHeading">Glossário essencial</h2>
  <div class="box">
-  <details><summary>Single Family Office (SFO)</summary><p>Estrutura dedicada a uma única família, que centraliza gestão de investimentos, contabilidade, tributário, jurídico e governança do patrimônio.</p></details>
-  <details><summary>Multi Family Office (MFO)</summary><p>Empresa que presta serviços de family office a várias famílias, diluindo custos e dando acesso a equipe e plataformas especializadas.</p></details>
-  <details><summary>Holding familiar</summary><p>Sociedade que reúne bens da família (imóveis, participações, investimentos). Costuma ser usada para organizar a gestão e facilitar a sucessão; os efeitos tributários dependem do caso concreto.</p></details>
-  <details><summary>Planejamento sucessório</summary><p>Conjunto de instrumentos (doações, testamento, holding, previdência privada, trusts) para transmitir patrimônio com previsibilidade, reduzindo conflitos e custos de inventário.</p></details>
-  <details><summary>Offshore e trust</summary><p>Veículos e contas no exterior usados para diversificação geográfica e proteção patrimonial. No Brasil, a Lei 14.754/2023 trouxe regras de tributação para investimentos no exterior e fundos; é essencial consultar especialistas.</p></details>
-  <details><summary>Política de investimentos (IPS)</summary><p>Documento que define objetivos, perfil de risco, horizonte, alocação-alvo, limites e regras de rebalanceamento do patrimônio da família.</p></details>
-  <details><summary>Governança familiar</summary><p>Protocolo familiar, conselho de família e regras de decisão que alinham gerações e reduzem conflitos na gestão do patrimônio e das empresas da família.</p></details>
+  <details><summary data-i18n="glossarySfoTitle">Single Family Office (SFO)</summary><p data-i18n="glossarySfo">Estrutura dedicada a uma única família, que centraliza gestão de investimentos, contabilidade, tributário, jurídico e governança do patrimônio.</p></details>
+  <details><summary data-i18n="glossaryMfoTitle">Multi Family Office (MFO)</summary><p data-i18n="glossaryMfo">Empresa que presta serviços de family office a várias famílias, diluindo custos e dando acesso a equipe e plataformas especializadas.</p></details>
+  <details><summary data-i18n="glossaryHoldingTitle">Holding familiar</summary><p data-i18n="glossaryHolding">Sociedade que reúne bens da família (imóveis, participações, investimentos). Costuma ser usada para organizar a gestão e facilitar a sucessão; os efeitos tributários dependem do caso concreto.</p></details>
+  <details><summary data-i18n="glossarySuccessionTitle">Planejamento sucessório</summary><p data-i18n="glossarySuccession">Conjunto de instrumentos (doações, testamento, holding, previdência privada, trusts) para transmitir patrimônio com previsibilidade, reduzindo conflitos e custos de inventário.</p></details>
+  <details><summary data-i18n="glossaryOffshoreTitle">Offshore e trust</summary><p data-i18n="glossaryOffshore">Veículos e contas no exterior usados para diversificação geográfica e proteção patrimonial. No Brasil, a Lei 14.754/2023 trouxe regras de tributação para investimentos no exterior e fundos; é essencial consultar especialistas.</p></details>
+  <details><summary data-i18n="glossaryIpsTitle">Política de investimentos (IPS)</summary><p data-i18n="glossaryIps">Documento que define objetivos, perfil de risco, horizonte, alocação-alvo, limites e regras de rebalanceamento do patrimônio da família.</p></details>
+  <details><summary data-i18n="glossaryGovernanceTitle">Governança familiar</summary><p data-i18n="glossaryGovernance">Protocolo familiar, conselho de família e regras de decisão que alinham gerações e reduzem conflitos na gestão do patrimônio e das empresas da família.</p></details>
  </div>
- <p class="st" style="margin-top:14px">Cotações: Yahoo Finance (gráfico público, atraso de ~15 min). Juros e câmbio: API SGS do Banco Central. Notícias: Google News RSS; os links levam à fonte original. Conteúdo informativo, sem recomendação de investimento, jurídica ou tributária.</p>
- <noscript>Ative o JavaScript para ver as notícias e dados.</noscript>
+ <p class="st" style="margin-top:14px" data-i18n="disclaimer">Cotações: Yahoo Finance (gráfico público, atraso de ~15 min). Juros e câmbio: API SGS do Banco Central. Notícias: Google News RSS; os links levam à fonte original. Conteúdo informativo, sem recomendação de investimento, jurídica ou tributária.</p>
+ <noscript data-i18n="noScript">Ative o JavaScript para ver as notícias e dados.</noscript>
 </main>
-<footer class="w">© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.</footer>
+<footer class="w" data-i18n="footer">© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.</footer>
 <script>
-const R={todos:"Todas",fav:"★ Salvas",brasil:"🇧🇷 Brasil",global:"🌐 Global",sucessao:"Sucessão & Holding",offshore:"Offshore & Tributação",investimentos:"Investimentos",filantropia:"Filantropia & Impacto"};
-const T={brasil:"Brasil",global:"Global",sucessao:"Sucessão",offshore:"Offshore",investimentos:"Investimentos",filantropia:"Filantropia"};
-const $=id=>document.getElementById(id),INT=600;
-let D=null,reg=(location.hash.slice(1)in R)?location.hash.slice(1):"todos",left=INT,fav=[];
+const I18N={
+ "pt-BR":{
+  pageTitle:"Radar Family Office — Notícias e informações sobre family offices no Brasil e no mundo",
+  description:"Notícias, sucessão patrimonial, offshore, investimentos e glossário sobre family offices. Fontes públicas, atualizado a cada 10 minutos.",
+  keywords:"family office, multi family office, holding familiar, sucessão patrimonial, offshore, gestão patrimonial, Lei 14.754",
+  ogDescription:"Notícias e informações sobre family offices, sucessão, offshore e investimentos.",
+  heading:"Family offices: notícias e inteligência patrimonial",
+  intro:"Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 10 minutos.",
+  newsHeading:"Notícias",macroHeading:"Juros e câmbio · Banco Central",marketHeading:"Mercado · referência de alocação",
+  glossaryHeading:"Glossário essencial",searchPlaceholder:"Buscar (ex.: holding, trust, private equity)…",searchLabel:"Buscar notícias",
+  glossarySfoTitle:"Single Family Office (SFO)",glossarySfo:"Estrutura dedicada a uma única família, que centraliza gestão de investimentos, contabilidade, tributário, jurídico e governança do patrimônio.",
+  glossaryMfoTitle:"Multi Family Office (MFO)",glossaryMfo:"Empresa que presta serviços de family office a várias famílias, diluindo custos e dando acesso a equipe e plataformas especializadas.",
+  glossaryHoldingTitle:"Holding familiar",glossaryHolding:"Sociedade que reúne bens da família (imóveis, participações, investimentos). Costuma ser usada para organizar a gestão e facilitar a sucessão; os efeitos tributários dependem do caso concreto.",
+  glossarySuccessionTitle:"Planejamento sucessório",glossarySuccession:"Conjunto de instrumentos (doações, testamento, holding, previdência privada, trusts) para transmitir patrimônio com previsibilidade, reduzindo conflitos e custos de inventário.",
+  glossaryOffshoreTitle:"Offshore e trust",glossaryOffshore:"Veículos e contas no exterior usados para diversificação geográfica e proteção patrimonial. No Brasil, a Lei 14.754/2023 trouxe regras de tributação para investimentos no exterior e fundos; é essencial consultar especialistas.",
+  glossaryIpsTitle:"Política de investimentos (IPS)",glossaryIps:"Documento que define objetivos, perfil de risco, horizonte, alocação-alvo, limites e regras de rebalanceamento do patrimônio da família.",
+  glossaryGovernanceTitle:"Governança familiar",glossaryGovernance:"Protocolo familiar, conselho de família e regras de decisão que alinham gerações e reduzem conflitos na gestão do patrimônio e das empresas da família.",
+  disclaimer:"Cotações: Yahoo Finance (gráfico público, atraso de ~15 min). Juros e câmbio: API SGS do Banco Central. Notícias: Google News RSS; os links levam à fonte original. Conteúdo informativo, sem recomendação de investimento, jurídica ou tributária.",
+  noScript:"Ative o JavaScript para ver as notícias e dados.",footer:"© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.",
+  book:"Comprar o livro ↗",bookUrl:"https://livrofamilyoffices.com.br/",
+  refreshTitle:"Atualizar agora",themeTitle:"Tema",languageLabel:"Idioma",portugueseName:"Português do Brasil",englishName:"Inglês",
+  loading:"Carregando dados…",loadError:"Falha ao carregar dados. Tente atualizar.",unavailable:"Indisponível.",
+  noResults:"Nenhuma notícia encontrada.",saveNews:"Salvar notícia",removeSaved:"Remover notícia salva",
+  ageNow:"agora",ageMin:"min",ageHour:"h",ageDay:"d",
+  nextCheck:"próxima checagem em",filters:{todos:"Todas",fav:"★ Salvas",brasil:"🇧🇷 Brasil",global:"🌐 Global",sucessao:"Sucessão & Holding",offshore:"Offshore & Tributação",investimentos:"Investimentos",filantropia:"Filantropia & Impacto"},
+  tags:{brasil:"Brasil",global:"Global",sucessao:"Sucessão",offshore:"Offshore",investimentos:"Investimentos",filantropia:"Filantropia"},
+  macro:{ "Selic meta (% a.a.)":"Selic meta (% a.a.)","CDI (% a.a.)":"CDI (% a.a.)","IPCA 12 meses (%)":"IPCA 12 meses (%)","Dólar PTAX venda (R$)":"Dólar PTAX venda (R$)"},
+  quotes:{"S&P 500":"S&P 500","Ibovespa":"Ibovespa","Dólar (USD/BRL)":"Dólar (USD/BRL)","Treasury 10Y (%)":"Treasury 10Y (%)","Ouro":"Ouro","Bitcoin":"Bitcoin","Ações globais (ACWI)":"Ações globais (ACWI)","Renda fixa EUA (AGG)":"Renda fixa EUA (AGG)","Imobiliário EUA (VNQ)":"Imobiliário EUA (VNQ)","Ouro (GLD)":"Ouro (GLD)","Ibovespa (BOVA11)":"Ibovespa (BOVA11)","S&P 500 em R$ (IVVB11)":"S&P 500 em R$ (IVVB11)"},
+  groups:{"Referências":"Referências","ETFs de alocação":"ETFs de alocação"}
+ },
+ en:{
+  pageTitle:"Radar Family Office — Family office news and insights",
+  description:"News, wealth succession, offshore structures, investments, and a family office glossary. Public sources, updated every 10 minutes.",
+  keywords:"family office, multi-family office, family holding, wealth succession, offshore, wealth management, Brazil",
+  ogDescription:"News and insights on family offices, succession, offshore structures, and investments.",
+  heading:"Family offices: news and wealth insights",
+  intro:"Brazil and the world: succession, offshore structures, investments, and philanthropy. Public sources, updated every 10 minutes.",
+  newsHeading:"News",macroHeading:"Interest rates & FX · Central Bank",marketHeading:"Markets · allocation benchmarks",
+  glossaryHeading:"Essential glossary",searchPlaceholder:"Search (e.g., family holding, trust, private equity)…",searchLabel:"Search news",
+  glossarySfoTitle:"Single Family Office (SFO)",glossarySfo:"A dedicated structure for one family, coordinating investment management, accounting, tax, legal, and wealth governance.",
+  glossaryMfoTitle:"Multi-Family Office (MFO)",glossaryMfo:"A firm that provides family office services to multiple families, sharing costs and providing access to specialized teams and platforms.",
+  glossaryHoldingTitle:"Family holding company",glossaryHolding:"A company that holds family assets such as real estate, ownership stakes, and investments. It can help organize management and succession; tax outcomes depend on the specific circumstances.",
+  glossarySuccessionTitle:"Wealth succession planning",glossarySuccession:"A set of tools—such as gifts, wills, holding companies, private pensions, and trusts—to transfer wealth predictably while reducing disputes and probate costs.",
+  glossaryOffshoreTitle:"Offshore structures and trusts",glossaryOffshore:"Overseas entities and accounts used for geographic diversification and wealth planning. Brazil's Law 14,754/2023 introduced tax rules for offshore investments and funds; consult qualified advisers.",
+  glossaryIpsTitle:"Investment Policy Statement (IPS)",glossaryIps:"A document defining a family's objectives, risk profile, time horizon, target allocation, limits, and portfolio rebalancing rules.",
+  glossaryGovernanceTitle:"Family governance",glossaryGovernance:"Family protocols, councils, and decision-making rules that align generations and help prevent conflicts in managing family wealth and businesses.",
+  disclaimer:"Quotes: Yahoo Finance (public charts, ~15-minute delay). Interest rates and FX: Central Bank SGS API. News: Google News RSS; links lead to the original source. For informational purposes only; not investment, legal, or tax advice.",
+  noScript:"Enable JavaScript to view news and data.",footer:"© Radar Family Office · Third-party public data; accuracy and availability are not guaranteed.",
+  book:"Buy the book ↗",bookUrl:"https://livrofamilyoffices.com.br/bookfamillyoffice.html",
+  refreshTitle:"Refresh now",themeTitle:"Theme",languageLabel:"Language",portugueseName:"Brazilian Portuguese",englishName:"English",
+  loading:"Loading data…",loadError:"Failed to load data. Please try again.",unavailable:"Unavailable.",
+  noResults:"No news found.",saveNews:"Save article",removeSaved:"Remove saved article",
+  ageNow:"just now",ageMin:"min",ageHour:"hr",ageDay:"days",
+  nextCheck:"next update in",filters:{todos:"All news",fav:"★ Saved",brasil:"🇧🇷 Brazil",global:"🌐 Global",sucessao:"Succession & Holdings",offshore:"Offshore & Tax",investimentos:"Investments",filantropia:"Philanthropy & Impact"},
+  tags:{brasil:"Brazil",global:"Global",sucessao:"Succession",offshore:"Offshore",investimentos:"Investments",filantropia:"Philanthropy"},
+  macro:{"Selic meta (% a.a.)":"Selic target rate (% p.a.)","CDI (% a.a.)":"CDI rate (% p.a.)","IPCA 12 meses (%)":"12-month IPCA inflation (%)","Dólar PTAX venda (R$)":"USD/BRL exchange rate (BRL)"},
+  quotes:{"S&P 500":"S&P 500","Ibovespa":"Ibovespa","Dólar (USD/BRL)":"USD/BRL","Treasury 10Y (%)":"U.S. Treasury 10Y (%)","Ouro":"Gold","Bitcoin":"Bitcoin","Ações globais (ACWI)":"Global equities (ACWI)","Renda fixa EUA (AGG)":"U.S. bonds (AGG)","Imobiliário EUA (VNQ)":"U.S. real estate (VNQ)","Ouro (GLD)":"Gold (GLD)","Ibovespa (BOVA11)":"Brazil equities (BOVA11)","S&P 500 em R$ (IVVB11)":"S&P 500 in BRL (IVVB11)"},
+  groups:{"Referências":"Benchmarks","ETFs de alocação":"Allocation ETFs"}
+ }
+};
+const $=id=>document.getElementById(id),INT=600,LOCALE={"pt-BR":"pt-BR",en:"en-US"};
+let lang="pt-BR";try{lang=localStorage.getItem("lang")==="en"?"en":"pt-BR"}catch(e){}
+const L=()=>I18N[lang],FILTER_KEYS=Object.keys(I18N["pt-BR"].filters);
+let D=null,loadFailed=false,reg=FILTER_KEYS.includes(location.hash.slice(1))?location.hash.slice(1):"todos",left=INT,fav=[];
 try{fav=JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){}
-const nf=(v,d=2)=>v==null?"—":v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=(v,d=2)=>v==null?"—":v.toLocaleString(LOCALE[lang],{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function ago(t){const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"agora":m<60?m+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"}
-function nav(){$("nav").innerHTML=Object.entries(R).map(([k,v])=>`<button data-k="${k}" class="${k==reg?"on":""}">${v}</button>`).join("")}
+function ago(t){const m=Math.round((Date.now()-new Date(t))/6e4),w=L(),suffix=lang==="en"?" ago":"";if(m<1)return w.ageNow;if(m<60)return `${m} ${w.ageMin}${suffix}`;if(m<1440)return `${Math.round(m/60)} ${w.ageHour}${suffix}`;return `${Math.round(m/1440)} ${w.ageDay}${suffix}`}
+function applyLanguage(){
+ const w=L();document.documentElement.lang=lang;document.title=w.pageTitle;
+ document.querySelector('meta[name="description"]').content=w.description;
+ document.querySelector('meta[name="keywords"]').content=w.keywords;
+ document.querySelector('meta[property="og:locale"]').content=lang==="en"?"en_US":"pt_BR";
+ document.querySelector('meta[property="og:description"]').content=w.ogDescription;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=w[el.dataset.i18n]});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=w[el.dataset.i18nPlaceholder]});
+ document.querySelectorAll("[data-i18n-aria-label]").forEach(el=>{el.setAttribute("aria-label",w[el.dataset.i18nAriaLabel])});
+ $("book").href=w.bookUrl;$("book").textContent=w.book;$("lang-switch").setAttribute("aria-label",w.languageLabel);
+ document.querySelectorAll("#lang-switch [data-lang]").forEach(b=>{
+  const active=b.dataset.lang===lang;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));
+  b.title=b.dataset.lang==="en"?w.englishName:w.portugueseName;
+ });
+ $("rf").title=w.refreshTitle;$("th").title=w.themeTitle;
+ const schema=JSON.parse($("structured-data").textContent);schema.inLanguage=lang;schema.description=w.description;$("structured-data").textContent=JSON.stringify(schema);
+}
+function nav(){$("nav").innerHTML=FILTER_KEYS.map(k=>`<button data-k="${k}" class="${k==reg?"on":""}">${L().filters[k]}</button>`).join("")}
+function macroDate(date){
+ const parts=date.split("/");if(parts.length!==3)return date;
+ return new Intl.DateTimeFormat(LOCALE[lang],{timeZone:"UTC"}).format(new Date(Date.UTC(+parts[2],+parts[1]-1,+parts[0])));
+}
 function render(){
  if(!D)return;const s=$("q").value.toLowerCase();
- $("mc").innerHTML=(D.macro||[]).map(m=>`<div><span>${esc(m.name)}</span><b>${nf(m.value)} <small class="st">${m.date}</small></b></div>`).join("")||`<div class="st">Indisponível.</div>`;
- let g="";$("mk").innerHTML=(D.quotes||[]).map(q=>{let h=q.group!=g?`<div class="g">${q.group}</div>`:"";g=q.group;
-  return h+`<div><span>${esc(q.name)}</span><span><b>${nf(q.price)}</b> <span class="${q.pct>=0?"up":"dn"}">${q.pct>=0?"▲":"▼"} ${nf(q.pct)}%</span></span></div>`}).join("")||`<div class="st">Indisponível.</div>`;
+ $("mc").innerHTML=(D.macro||[]).map(m=>`<div><span>${esc(L().macro[m.name]||m.name)}</span><b>${nf(m.value)} <small class="st">${macroDate(m.date)}</small></b></div>`).join("")||`<div class="st">${L().unavailable}</div>`;
+ let g="";$("mk").innerHTML=(D.quotes||[]).map(q=>{let h=q.group!=g?`<div class="g">${esc(L().groups[q.group]||q.group)}</div>`:"";g=q.group;
+  return h+`<div><span>${esc(L().quotes[q.name]||q.name)}</span><span><b>${nf(q.price)}</b> <span class="${q.pct>=0?"up":"dn"}">${q.pct>=0?"▲":"▼"} ${nf(q.pct)}%</span></span></div>`}).join("")||`<div class="st">${L().unavailable}</div>`;
  const ns=(D.news||[]).filter(n=>(reg=="todos"||(reg=="fav"?fav.includes(n.url):n.tags.includes(reg)))&&(!s||n.title.toLowerCase().includes(s))).slice(0,80);
- $("nw").innerHTML=ns.map(n=>`<div class="it"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<div class="meta">${n.tags.map(t=>`<span class="tag">${T[t]||t}</span>`).join("")}${esc(n.source)} · ${ago(n.ts)}</div></a><button class="f ${fav.includes(n.url)?"on":""}" data-s="${esc(n.url)}" aria-label="Salvar notícia">★</button></div>`).join("")||`<p class="st" style="padding:14px">Nenhuma notícia encontrada.</p>`;
+ $("nw").innerHTML=ns.map(n=>`<div class="it"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<div class="meta">${n.tags.map(t=>`<span class="tag">${L().tags[t]||t}</span>`).join("")}${esc(n.source)} · ${ago(n.ts)}</div></a><button class="f ${fav.includes(n.url)?"on":""}" data-s="${esc(n.url)}" aria-label="${fav.includes(n.url)?L().removeSaved:L().saveNews}">★</button></div>`).join("")||`<p class="st" style="padding:14px">${L().noResults}</p>`;
 }
-async function load(){try{const r=await fetch("data/data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status}`);D=await r.json();render()}catch(e){console.error("Falha ao carregar dados do radar:",e);$("st").textContent="Falha ao carregar dados. Tente atualizar."}left=INT}
-setInterval(()=>{left--;if(left<=0)load();if(D&&D.updated){const m=Math.round((Date.now()-new Date(D.updated))/6e4);
- $("st").textContent=`Dados de ${m<1?"agora":m+" min atrás"} · próxima checagem em ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`}},1000);
+function updateStatus(){
+ if(loadFailed){$("st").textContent=L().loadError;return}
+ if(!D||!D.updated){$("st").textContent=L().loading;return}
+ const age=ago(D.updated),updated=lang==="en"?`Data updated ${age}`:`Dados de ${age}`;
+ $("st").textContent=`${updated} · ${L().nextCheck} ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
+}
+async function load(){try{const r=await fetch("data/data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status}`);D=await r.json();loadFailed=false;render();updateStatus()}catch(e){loadFailed=true;console.error("Falha ao carregar dados do radar:",e);$("st").textContent=L().loadError}left=INT}
+setInterval(()=>{left--;if(left<=0)load();updateStatus()},1000);
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-k]");if(b){reg=b.dataset.k;history.replaceState(0,"","#"+reg);nav();render()}
  const f=e.target.closest("[data-s]");if(f){const u=f.dataset.s;fav=fav.includes(u)?fav.filter(x=>x!=u):[...fav,u];try{localStorage.setItem("fav",JSON.stringify(fav))}catch(e){}render()}});
+document.querySelectorAll("#lang-switch [data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch(e){console.warn("Não foi possível salvar o idioma preferido.")}applyLanguage();nav();render();updateStatus()});
 $("q").oninput=render;$("rf").onclick=load;
 $("th").onclick=()=>{const d=document.documentElement,t=d.dataset.theme=="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("th",t)}catch(e){}};
 try{document.documentElement.dataset.theme=localStorage.getItem("th")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h in R){reg=h;nav();render()}});
-nav();load();
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(FILTER_KEYS.includes(h)){reg=h;nav();render()}});
+applyLanguage();nav();load();
 </script>
 </body>
 </html>
