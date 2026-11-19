@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Family Office — Notícias e informações sobre family offices no Brasil e no mundo</title>
+<meta name="description" content="Notícias, sucessão patrimonial, offshore, investimentos e glossário sobre family offices. Fontes públicas, atualizado a cada 10 minutos.">
+<meta name="keywords" content="family office, multi family office, holding familiar, sucessão patrimonial, offshore, gestão patrimonial, Lei 14.754">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0e1a2b">
+<link rel="canonical" href="https://thiagoborzaquel.github.io/radar-family-office/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Radar Family Office"><meta property="og:description" content="Notícias e informações sobre family offices, sucessão, offshore e investimentos.">
+<meta property="og:url" content="https://thiagoborzaquel.github.io/radar-family-office/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Radar Family Office","url":"https://thiagoborzaquel.github.io/radar-family-office/","inLanguage":"pt-BR","description":"Agregador de notícias e informações sobre family offices com fontes públicas."}</script>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#17202e;--mu:#6a7384;--bd:#e2ddd2;--up:#0a8f4e;--dn:#c8323f;--ac:#8a6a1f}
+:root[data-theme=dark]{--bg:#0c1522;--card:#131f31;--tx:#eaeef5;--mu:#93a0b6;--bd:#24334b;--up:#2ed17f;--dn:#ff5d6c;--ac:#d9b45a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}.w{max-width:1200px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}.logo{font-weight:800;font-size:19px;font-family:Georgia,serif}.logo b{color:var(--ac)}
+.sp{flex:1}.st{font-size:12px;color:var(--mu)}button,input{font:inherit;color:var(--tx)}
+.btn{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px}nav button{white-space:nowrap;background:none;border:1px solid var(--bd);border-radius:99px;padding:5px 13px;cursor:pointer}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+h1{font:700 26px Georgia,serif;margin:18px 0 0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:22px 0 10px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:18px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.news,.box{background:var(--card);border:1px solid var(--bd);border-radius:12px}
+.it{display:flex;gap:8px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--bd)}.it:last-child{border:0}.it:hover{background:var(--bg)}
+.it a{flex:1}.meta{font-size:12px;color:var(--mu);margin-top:3px}.tag{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;background:var(--bg);border:1px solid var(--bd);margin-right:5px}
+.f{background:none;border:0;cursor:pointer;opacity:.35;font-size:17px}.f.on{opacity:1;color:var(--ac)}
+input[type=search]{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;margin-bottom:10px}
+.mk div{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px solid var(--bd);font-size:14px}.mk div:last-child{border:0}.mk .g{font-size:11px;text-transform:uppercase;color:var(--mu);background:var(--bg)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+details{border-bottom:1px solid var(--bd);padding:10px 14px}details:last-child{border:0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mu);font-size:14px}
+footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <div class="top"><span class="logo">🏛️ Radar <b>Family Office</b></span><span class="sp"></span>
+  <span class="st" id="st">carregando…</span><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div>
+ <nav id="nav"></nav>
+</div></header>
+<main class="w">
+ <h1>Family offices: notícias e inteligência patrimonial</h1>
+ <p class="st">Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 10 minutos.</p>
+ <div class="cols">
+  <section><h2>Notícias</h2><input type="search" id="q" placeholder="Buscar (ex.: holding, trust, private equity)…" aria-label="Buscar"><div class="news" id="nw"></div></section>
+  <aside>
+   <h2>Juros e câmbio · Banco Central</h2><div class="box mk" id="mc"></div>
+   <h2>Mercado · referência de alocação</h2><div class="box mk" id="mk"></div>
+  </aside>
+ </div>
+ <h2 id="glossario">Glossário essencial</h2>
+ <div class="box">
+  <details><summary>Single Family Office (SFO)</summary><p>Estrutura dedicada a uma única família, que centraliza gestão de investimentos, contabilidade, tributário, jurídico e governança do patrimônio.</p></details>
+  <details><summary>Multi Family Office (MFO)</summary><p>Empresa que presta serviços de family office a várias famílias, diluindo custos e dando acesso a equipe e plataformas especializadas.</p></details>
+  <details><summary>Holding familiar</summary><p>Sociedade que reúne bens da família (imóveis, participações, investimentos). Costuma ser usada para organizar a gestão e facilitar a sucessão; os efeitos tributários dependem do caso concreto.</p></details>
+  <details><summary>Planejamento sucessório</summary><p>Conjunto de instrumentos (doações, testamento, holding, previdência privada, trusts) para transmitir patrimônio com previsibilidade, reduzindo conflitos e custos de inventário.</p></details>
+  <details><summary>Offshore e trust</summary><p>Veículos e contas no exterior usados para diversificação geográfica e proteção patrimonial. No Brasil, a Lei 14.754/2023 trouxe regras de tributação para investimentos no exterior e fundos; é essencial consultar especialistas.</p></details>
+  <details><summary>Política de investimentos (IPS)</summary><p>Documento que define objetivos, perfil de risco, horizonte, alocação-alvo, limites e regras de rebalanceamento do patrimônio da família.</p></details>
+  <details><summary>Governança familiar</summary><p>Protocolo familiar, conselho de família e regras de decisão que alinham gerações e reduzem conflitos na gestão do patrimônio e das empresas da família.</p></details>
+ </div>
+ <p class="st" style="margin-top:14px">Cotações: Yahoo Finance (gráfico público, atraso de ~15 min). Juros e câmbio: API SGS do Banco Central. Notícias: Google News RSS; os links levam à fonte original. Conteúdo informativo, sem recomendação de investimento, jurídica ou tributária.</p>
+ <noscript>Ative o JavaScript para ver as notícias e dados.</noscript>
+</main>
+<footer class="w">© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.</footer>
+<script>
+const R={todos:"Todas",fav:"★ Salvas",brasil:"🇧🇷 Brasil",global:"🌐 Global",sucessao:"Sucessão & Holding",offshore:"Offshore & Tributação",investimentos:"Investimentos",filantropia:"Filantropia & Impacto"};
+const T={brasil:"Brasil",global:"Global",sucessao:"Sucessão",offshore:"Offshore",investimentos:"Investimentos",filantropia:"Filantropia"};
+const $=id=>document.getElementById(id),INT=600;
+let D=null,reg=(location.hash.slice(1)in R)?location.hash.slice(1):"todos",left=INT,fav=[];
+try{fav=JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){}
+const nf=(v,d=2)=>v==null?"—":v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function ago(t){const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"agora":m<60?m+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"}
+function nav(){$("nav").innerHTML=Object.entries(R).map(([k,v])=>`<button data-k="${k}" class="${k==reg?"on":""}">${v}</button>`).join("")}
+function render(){
+ if(!D)return;const s=$("q").value.toLowerCase();
+ $("mc").innerHTML=(D.macro||[]).map(m=>`<div><span>${esc(m.name)}</span><b>${nf(m.value)} <small class="st">${m.date}</small></b></div>`).join("")||`<div class="st">Indisponível.</div>`;
+ let g="";$("mk").innerHTML=(D.quotes||[]).map(q=>{let h=q.group!=g?`<div class="g">${q.group}</div>`:"";g=q.group;
+  return h+`<div><span>${esc(q.name)}</span><span><b>${nf(q.price)}</b> <span class="${q.pct>=0?"up":"dn"}">${q.pct>=0?"▲":"▼"} ${nf(q.pct)}%</span></span></div>`}).join("")||`<div class="st">Indisponível.</div>`;
+ const ns=(D.news||[]).filter(n=>(reg=="todos"||(reg=="fav"?fav.includes(n.url):n.tags.includes(reg)))&&(!s||n.title.toLowerCase().includes(s))).slice(0,80);
+ $("nw").innerHTML=ns.map(n=>`<div class="it"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<div class="meta">${n.tags.map(t=>`<span class="tag">${T[t]||t}</span>`).join("")}${esc(n.source)} · ${ago(n.ts)}</div></a><button class="f ${fav.includes(n.url)?"on":""}" data-s="${esc(n.url)}" aria-label="Salvar notícia">★</button></div>`).join("")||`<p class="st" style="padding:14px">Nenhuma notícia encontrada.</p>`;
+}
+async function load(){try{const r=await fetch("data/data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status}`);D=await r.json();render()}catch(e){console.error("Falha ao carregar dados do radar:",e);$("st").textContent="Falha ao carregar dados. Tente atualizar."}left=INT}
+setInterval(()=>{left--;if(left<=0)load();if(D&&D.updated){const m=Math.round((Date.now()-new Date(D.updated))/6e4);
+ $("st").textContent=`Dados de ${m<1?"agora":m+" min atrás"} · próxima checagem em ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`}},1000);
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-k]");if(b){reg=b.dataset.k;history.replaceState(0,"","#"+reg);nav();render()}
+ const f=e.target.closest("[data-s]");if(f){const u=f.dataset.s;fav=fav.includes(u)?fav.filter(x=>x!=u):[...fav,u];try{localStorage.setItem("fav",JSON.stringify(fav))}catch(e){}render()}});
+$("q").oninput=render;$("rf").onclick=load;
+$("th").onclick=()=>{const d=document.documentElement,t=d.dataset.theme=="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("th",t)}catch(e){}};
+try{document.documentElement.dataset.theme=localStorage.getItem("th")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h in R){reg=h;nav();render()}});
+nav();load();
+</script>
+</body>
+</html>

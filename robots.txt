@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thiagoborzaquel.github.io/radar-family-office/sitemap.xml
