@@ -1,3 +1,3 @@
 # radar-family-office
 
-O GitHub Actions coleta os dados a cada 20 minutos e atualiza `data/data.json` em `main`. O projeto Vercel conectado ao repositório redeploya automaticamente a cada commit. O cron usa minutos fora do início da hora para reduzir atrasos do agendador; o GitHub ainda pode atrasar ou descartar execuções agendadas.
+No domínio Vercel, a página busca `/api/data`, que coleta as fontes sob demanda e usa cache de CDN por 10 minutos. Assim, a atualização não depende do cron do GitHub nem de commits de dados para disparar redeploys. `data/data.json` continua disponível como fallback local; o workflow do GitHub pode atualizá-lo em pushes de código ou por execução manual.

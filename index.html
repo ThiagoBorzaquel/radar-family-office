@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title id="page-title">Radar Family Office — Notícias e informações sobre family offices no Brasil e no mundo</title>
-<meta name="description" content="Notícias, sucessão patrimonial, offshore, investimentos e glossário sobre family offices. Fontes públicas, atualizado a cada 20 minutos.">
+<meta name="description" content="Notícias, sucessão patrimonial, offshore, investimentos e glossário sobre family offices. Fontes públicas, atualizado a cada 10 minutos.">
 <meta name="keywords" content="family office, multi family office, holding familiar, sucessão patrimonial, offshore, gestão patrimonial, Lei 14.754">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0e1a2b">
@@ -52,7 +52,7 @@ footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
 </div></header>
 <main class="w">
  <h1 data-i18n="heading">Family offices: notícias e inteligência patrimonial</h1>
- <p class="st" data-i18n="intro">Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 20 minutos.</p>
+ <p class="st" data-i18n="intro">Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 10 minutos.</p>
  <div class="cols">
   <section><h2 data-i18n="newsHeading">Notícias</h2><input type="search" id="q" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchLabel" placeholder="Buscar (ex.: holding, trust, private equity)…" aria-label="Buscar"><div class="news" id="nw"></div></section>
   <aside>
@@ -78,11 +78,11 @@ footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
 const I18N={
  "pt-BR":{
   pageTitle:"Radar Family Office — Notícias e informações sobre family offices no Brasil e no mundo",
-  description:"Notícias, sucessão patrimonial, offshore, investimentos e glossário sobre family offices. Fontes públicas, atualizado a cada 20 minutos.",
+  description:"Notícias, sucessão patrimonial, offshore, investimentos e glossário sobre family offices. Fontes públicas, atualizado a cada 10 minutos.",
   keywords:"family office, multi family office, holding familiar, sucessão patrimonial, offshore, gestão patrimonial, Lei 14.754",
   ogDescription:"Notícias e informações sobre family offices, sucessão, offshore e investimentos.",
   heading:"Family offices: notícias e inteligência patrimonial",
-  intro:"Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 20 minutos.",
+  intro:"Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 10 minutos.",
   newsHeading:"Notícias",macroHeading:"Juros e câmbio · Banco Central",marketHeading:"Mercado · referência de alocação",
   glossaryHeading:"Glossário essencial",searchPlaceholder:"Buscar (ex.: holding, trust, private equity)…",searchLabel:"Buscar notícias",
   glossarySfoTitle:"Single Family Office (SFO)",glossarySfo:"Estrutura dedicada a uma única família, que centraliza gestão de investimentos, contabilidade, tributário, jurídico e governança do patrimônio.",
@@ -107,11 +107,11 @@ const I18N={
  },
  en:{
   pageTitle:"Radar Family Office — Family office news and insights",
-  description:"News, wealth succession, offshore structures, investments, and a family office glossary. Public sources, updated every 20 minutes.",
+  description:"News, wealth succession, offshore structures, investments, and a family office glossary. Public sources, updated every 10 minutes.",
   keywords:"family office, multi-family office, family holding, wealth succession, offshore, wealth management, Brazil",
   ogDescription:"News and insights on family offices, succession, offshore structures, and investments.",
   heading:"Family offices: news and wealth insights",
-  intro:"Brazil and the world: succession, offshore structures, investments, and philanthropy. Public sources, updated every 20 minutes.",
+  intro:"Brazil and the world: succession, offshore structures, investments, and philanthropy. Public sources, updated every 10 minutes.",
   newsHeading:"News",macroHeading:"Interest rates & FX · Central Bank",marketHeading:"Markets · allocation benchmarks",
   glossaryHeading:"Essential glossary",searchPlaceholder:"Search (e.g., family holding, trust, private equity)…",searchLabel:"Search news",
   glossarySfoTitle:"Single Family Office (SFO)",glossarySfo:"A dedicated structure for one family, coordinating investment management, accounting, tax, legal, and wealth governance.",
@@ -135,10 +135,11 @@ const I18N={
   groups:{"Referências":"Benchmarks","ETFs de alocação":"Allocation ETFs"}
  }
 };
-const $=id=>document.getElementById(id),INT=1200,LOCALE={"pt-BR":"pt-BR",en:"en-US"};
+const $=id=>document.getElementById(id),INT=600,LOCALE={"pt-BR":"pt-BR",en:"en-US"};
+const DATA_URL=location.hostname.endsWith(".github.io")||["localhost","127.0.0.1"].includes(location.hostname)?"data/data.json":"/api/data";
 let lang="pt-BR";try{lang=localStorage.getItem("lang")==="en"?"en":"pt-BR"}catch(e){}
 const L=()=>I18N[lang],FILTER_KEYS=Object.keys(I18N["pt-BR"].filters);
-let D=null,loadFailed=false,reg=FILTER_KEYS.includes(location.hash.slice(1))?location.hash.slice(1):"todos",left=INT,fav=[];
+let D=null,loadFailed=false,loading=false,reg=FILTER_KEYS.includes(location.hash.slice(1))?location.hash.slice(1):"todos",left=INT,fav=[];
 try{fav=JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){}
 const nf=(v,d=2)=>v==null?"—":v.toLocaleString(LOCALE[lang],{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -179,8 +180,19 @@ function updateStatus(){
  const age=ago(D.updated),updated=lang==="en"?`Data updated ${age}`:`Dados de ${age}`;
  $("st").textContent=`${updated} · ${L().nextCheck} ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
 }
-async function load(){try{const r=await fetch("data/data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status}`);D=await r.json();loadFailed=false;render();updateStatus()}catch(e){loadFailed=true;console.error("Falha ao carregar dados do radar:",e);$("st").textContent=L().loadError}left=INT}
-setInterval(()=>{left--;if(left<=0)load();updateStatus()},1000);
+async function load(){
+ if(loading)return;loading=true;
+ try{
+  const isStaticData=DATA_URL.endsWith(".json"),url=isStaticData?DATA_URL+"?t="+Date.now():DATA_URL;
+  const r=await fetch(url,{cache:isStaticData?"no-store":"default"});
+  if(!r.ok)throw new Error(`HTTP ${r.status}`);
+  const data=await r.json();
+  if(!data||!Array.isArray(data.quotes)||!Array.isArray(data.macro)||!Array.isArray(data.news))throw new Error("Formato de dados inválido");
+  D=data;loadFailed=false;render();
+ }catch(e){loadFailed=true;console.error("Falha ao carregar dados do radar:",e);$("st").textContent=L().loadError}
+ finally{loading=false;left=INT;if(D&&!loadFailed)updateStatus()}
+}
+setInterval(()=>{left--;if(left<=0)load();if(D&&!loading&&!loadFailed)updateStatus()},1000);
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-k]");if(b){reg=b.dataset.k;history.replaceState(0,"","#"+reg);nav();render()}
  const f=e.target.closest("[data-s]");if(f){const u=f.dataset.s;fav=fav.includes(u)?fav.filter(x=>x!=u):[...fav,u];try{localStorage.setItem("fav",JSON.stringify(fav))}catch(e){}render()}});
