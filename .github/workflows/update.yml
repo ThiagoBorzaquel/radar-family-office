@@ -29,17 +29,3 @@ jobs:
           fi
           git commit -m "Refresh published data"
           git push origin main
-      - run: mkdir _site && cp -r index.html data sitemap.xml robots.txt _site/
-      - uses: actions/upload-pages-artifact@v3
-        with: {path: _site}
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions: {contents: read, pages: write, id-token: write}
-    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
-    steps:
-      - uses: actions/download-artifact@v4
-        with: {name: github-pages, path: _site-artifact}
-      - run: mkdir _site && tar -xf _site-artifact/artifact.tar -C _site
-      - id: d
-        uses: actions/deploy-pages@v4
