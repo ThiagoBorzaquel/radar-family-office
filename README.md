@@ -1,3 +1,3 @@
 # radar-family-office
 
-O GitHub Actions atualiza os dados a cada 30 minutos, publica no GitHub Pages e envia `data/data.json` atualizado para `main`. O agendamento usa minutos fora do início da hora para reduzir atrasos do GitHub Actions. O projeto Vercel conectado ao repositório redeploya automaticamente a cada commit.
+O GitHub Actions coleta os dados a cada 20 minutos, atualiza `data/data.json` em `main` e publica no GitHub Pages. O projeto Vercel conectado ao repositório redeploya automaticamente a cada commit. O cron usa minutos fora do início da hora para reduzir atrasos do agendador; o GitHub ainda pode atrasar ou descartar execuções agendadas.
