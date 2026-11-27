@@ -42,6 +42,9 @@ input[type=search]{width:100%;background:var(--card);border:1px solid var(--bd);
 .up{color:var(--up)}.dn{color:var(--dn)}
 details{border-bottom:1px solid var(--bd);padding:10px 14px}details:last-child{border:0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mu);font-size:14px}
 footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
+.back-to-top{position:fixed;right:20px;bottom:20px;z-index:10;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--ac);color:#fff;font-size:24px;line-height:1;box-shadow:0 3px 12px #0003}
+.back-to-top:hover{filter:brightness(.92)}.back-to-top:focus-visible{outline:3px solid var(--tx);outline-offset:3px}.back-to-top[hidden]{display:none}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -73,6 +76,7 @@ footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
  <p class="st" style="margin-top:14px" data-i18n="disclaimer">Cotações: Yahoo Finance (gráfico público, atraso de ~15 min). Juros e câmbio: API SGS do Banco Central. Notícias: Google News RSS; os links levam à fonte original. Conteúdo informativo, sem recomendação de investimento, jurídica ou tributária.</p>
  <noscript data-i18n="noScript">Ative o JavaScript para ver as notícias e dados.</noscript>
 </main>
+<button class="back-to-top" id="back-to-top" type="button" data-i18n-aria-label="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>↑</button>
 <footer class="w" data-i18n="footer">© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.</footer>
 <script>
 const I18N={
@@ -95,7 +99,7 @@ const I18N={
   disclaimer:"Cotações: Yahoo Finance (gráfico público, atraso de ~15 min). Juros e câmbio: API SGS do Banco Central. Notícias: Google News RSS; os links levam à fonte original. Conteúdo informativo, sem recomendação de investimento, jurídica ou tributária.",
   noScript:"Ative o JavaScript para ver as notícias e dados.",footer:"© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.",
   book:"Comprar o livro ↗",bookUrl:"https://livrofamilyoffices.com.br/",
-  refreshTitle:"Atualizar agora",themeTitle:"Tema",languageLabel:"Idioma",portugueseName:"Português do Brasil",englishName:"Inglês",
+  refreshTitle:"Atualizar agora",themeTitle:"Tema",languageLabel:"Idioma",portugueseName:"Português do Brasil",englishName:"Inglês",backToTop:"Voltar ao topo",
   loading:"Carregando dados…",loadError:"Falha ao carregar dados. Tente atualizar.",unavailable:"Indisponível.",
   noResults:"Nenhuma notícia encontrada.",saveNews:"Salvar notícia",removeSaved:"Remover notícia salva",
   ageNow:"agora",ageMin:"min",ageHour:"h",ageDay:"d",
@@ -124,7 +128,7 @@ const I18N={
   disclaimer:"Quotes: Yahoo Finance (public charts, ~15-minute delay). Interest rates and FX: Central Bank SGS API. News: Google News RSS; links lead to the original source. For informational purposes only; not investment, legal, or tax advice.",
   noScript:"Enable JavaScript to view news and data.",footer:"© Radar Family Office · Third-party public data; accuracy and availability are not guaranteed.",
   book:"Buy the book ↗",bookUrl:"https://livrofamilyoffices.com.br/bookfamillyoffice.html",
-  refreshTitle:"Refresh now",themeTitle:"Theme",languageLabel:"Language",portugueseName:"Brazilian Portuguese",englishName:"English",
+  refreshTitle:"Refresh now",themeTitle:"Theme",languageLabel:"Language",portugueseName:"Brazilian Portuguese",englishName:"English",backToTop:"Back to top",
   loading:"Loading data…",loadError:"Failed to load data. Please try again.",unavailable:"Unavailable.",
   noResults:"No news found.",saveNews:"Save article",removeSaved:"Remove saved article",
   ageNow:"just now",ageMin:"min",ageHour:"hr",ageDay:"days",
@@ -158,7 +162,7 @@ function applyLanguage(){
   const active=b.dataset.lang===lang;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));
   b.title=b.dataset.lang==="en"?w.englishName:w.portugueseName;
  });
- $("rf").title=w.refreshTitle;$("th").title=w.themeTitle;
+ $("rf").title=w.refreshTitle;$("th").title=w.themeTitle;$("back-to-top").title=w.backToTop;
  const schema=JSON.parse($("structured-data").textContent);schema.inLanguage=lang;schema.description=w.description;$("structured-data").textContent=JSON.stringify(schema);
 }
 function nav(){$("nav").innerHTML=FILTER_KEYS.map(k=>`<button data-k="${k}" class="${k==reg?"on":""}">${L().filters[k]}</button>`).join("")}
@@ -198,6 +202,8 @@ document.addEventListener("click",e=>{
  const f=e.target.closest("[data-s]");if(f){const u=f.dataset.s;fav=fav.includes(u)?fav.filter(x=>x!=u):[...fav,u];try{localStorage.setItem("fav",JSON.stringify(fav))}catch(e){}render()}});
 document.querySelectorAll("#lang-switch [data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch(e){console.warn("Não foi possível salvar o idioma preferido.")}applyLanguage();nav();render();updateStatus()});
 $("q").oninput=render;$("rf").onclick=load;
+$("back-to-top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+addEventListener("scroll",()=>{$("back-to-top").hidden=scrollY<=300},{passive:true});
 $("th").onclick=()=>{const d=document.documentElement,t=d.dataset.theme=="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("th",t)}catch(e){}};
 try{document.documentElement.dataset.theme=localStorage.getItem("th")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(FILTER_KEYS.includes(h)){reg=h;nav();render()}});
