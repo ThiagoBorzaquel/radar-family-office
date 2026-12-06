@@ -103,7 +103,7 @@ const I18N={
   book:"Comprar o livro ↗",bookUrl:"https://livrofamilyoffices.com.br/",
   refreshTitle:"Atualizar agora",themeTitle:"Tema",languageLabel:"Idioma",portugueseName:"Português do Brasil",englishName:"Inglês",backToTop:"Voltar ao topo",
   loading:"Carregando dados…",loadError:"Falha ao carregar dados. Tente atualizar.",unavailable:"Indisponível.",
-  sourceOffline:"fora do ar; exibindo o último dado disponível.",sourcePartial:"respondendo parcialmente",usingPreviousData:"Não foi possível atualizar; mantendo os dados anteriores.",
+  sourceOffline:"fora do ar; exibindo o último dado disponível.",sourcePartial:"respondendo parcialmente",usingPreviousData:"Não foi possível atualizar; mantendo os dados anteriores.",newsNotRecent:"Nenhuma notícia publicada nas últimas 48 horas.",
   privacyLink:"Privacidade",termsLink:"Termos e aviso",
   noResults:"Nenhuma notícia encontrada.",saveNews:"Salvar notícia",removeSaved:"Remover notícia salva",
   ageNow:"agora",ageMin:"min",ageHour:"h",ageDay:"d",
@@ -134,7 +134,7 @@ const I18N={
   book:"Buy the book ↗",bookUrl:"https://livrofamilyoffices.com.br/bookfamillyoffice.html",
   refreshTitle:"Refresh now",themeTitle:"Theme",languageLabel:"Language",portugueseName:"Brazilian Portuguese",englishName:"English",backToTop:"Back to top",
   loading:"Loading data…",loadError:"Failed to load data. Please try again.",unavailable:"Unavailable.",
-  sourceOffline:"is offline; showing the last available data.",sourcePartial:"responding partially",usingPreviousData:"Update failed; keeping the previous data.",
+  sourceOffline:"is offline; showing the last available data.",sourcePartial:"responding partially",usingPreviousData:"Update failed; keeping the previous data.",newsNotRecent:"No news published in the last 48 hours.",
   privacyLink:"Privacy",termsLink:"Terms and disclaimer",
   noResults:"No news found.",saveNews:"Save article",removeSaved:"Remove saved article",
   ageNow:"just now",ageMin:"min",ageHour:"hr",ageDay:"days",
@@ -145,7 +145,7 @@ const I18N={
   groups:{"Referências":"Benchmarks","ETFs de alocação":"Allocation ETFs"}
  }
 };
-const $=id=>document.getElementById(id),INT=600,LOCALE={"pt-BR":"pt-BR",en:"en-US"};
+const $=id=>document.getElementById(id),INT=600,NEWS_STALE_MS=48*60*60*1000,LOCALE={"pt-BR":"pt-BR",en:"en-US"};
 const SOURCE_LABELS={yahoo_finance:"Yahoo Finance",bcb_sgs:"Banco Central (SGS)",google_news_rss:"Google News RSS"};
 const DATA_URL=location.hostname.endsWith(".github.io")||["localhost","127.0.0.1"].includes(location.hostname)?"data/data.json":"/api/data";
 let lang="pt-BR";try{lang=localStorage.getItem("lang")==="en"?"en":"pt-BR"}catch(e){}
@@ -186,6 +186,13 @@ function render(){
  const ns=(D.news||[]).filter(n=>(reg=="todos"||(reg=="fav"?fav.includes(n.url):n.tags.includes(reg)))&&(!s||n.title.toLowerCase().includes(s))).slice(0,80);
  $("nw").innerHTML=ns.map(n=>`<div class="it"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<div class="meta">${n.tags.map(t=>`<span class="tag">${L().tags[t]||t}</span>`).join("")}${esc(n.source)} · ${ago(n.ts)}</div></a><button class="f ${fav.includes(n.url)?"on":""}" data-s="${esc(n.url)}" aria-label="${fav.includes(n.url)?L().removeSaved:L().saveNews}">★</button></div>`).join("")||`<p class="st" style="padding:14px">${L().noResults}</p>`;
 }
+function newsAreStale(news,now=Date.now()){
+ const latest=news.reduce((time,item)=>{
+  const publishedAt=Date.parse(item.ts);
+  return Number.isFinite(publishedAt)?Math.max(time,publishedAt):time;
+ },0);
+ return !latest||now-latest>NEWS_STALE_MS;
+}
 function renderSourceStatus(){
  const warnings=Object.entries(D.sources||{}).flatMap(([key,source])=>{
   const label=key==="bcb_sgs"&&lang==="en"?"Central Bank (SGS)":SOURCE_LABELS[key]||key;
@@ -193,6 +200,7 @@ function renderSourceStatus(){
   if(source.status==="partial")return [`${label}: ${L().sourcePartial} (${source.items}/${source.expected})`];
   return [];
  });
+ if(newsAreStale(D.news||[]))warnings.push(L().newsNotRecent);
  if(loadFailed)warnings.unshift(L().usingPreviousData);
  $("source-status").textContent=warnings.join(" ");
 }
