@@ -44,18 +44,20 @@ details{border-bottom:1px solid var(--bd);padding:10px 14px}details:last-child{b
 footer{color:var(--mu);font-size:12px;padding:26px 0 40px}
 .back-to-top{position:fixed;right:20px;bottom:20px;z-index:10;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--ac);color:#fff;font-size:24px;line-height:1;box-shadow:0 3px 12px #0003}
 .back-to-top:hover{filter:brightness(.92)}.back-to-top:focus-visible{outline:3px solid var(--tx);outline-offset:3px}.back-to-top[hidden]{display:none}
+.source-status{margin:0 0 12px;color:var(--dn)}
 html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><div class="w">
  <div class="top"><span class="logo">🏛️ Radar <b>Family Office</b></span><span class="sp"></span>
-  <span class="st" id="st">carregando…</span><div class="lang-switch" id="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt-BR" aria-pressed="true" title="Português do Brasil">🇧🇷 PT</button><button type="button" data-lang="en" aria-pressed="false" title="English">🇺🇸 EN</button></div><a class="btn buy" id="book" href="https://livrofamilyoffices.com.br/" target="_blank" rel="noopener noreferrer">Comprar o livro ↗</a><a class="btn contact" href="mailto:thiago.investiment@hotmail.com" title="Contato por e-mail / Email contact">Contato</a><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div>
+  <span class="st" id="st" role="status" aria-live="polite" aria-atomic="true">carregando…</span><div class="lang-switch" id="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt-BR" aria-pressed="true" title="Português do Brasil">🇧🇷 PT</button><button type="button" data-lang="en" aria-pressed="false" title="English">🇺🇸 EN</button></div><a class="btn buy" id="book" href="https://livrofamilyoffices.com.br/" target="_blank" rel="noopener noreferrer">Comprar o livro ↗</a><a class="btn contact" href="mailto:thiago.investiment@hotmail.com" title="Contato por e-mail / Email contact">Contato</a><button class="btn" id="rf" title="Atualizar agora">⟳</button><button class="btn" id="th" title="Tema">◐</button></div>
  <nav id="nav"></nav>
 </div></header>
 <main class="w">
  <h1 data-i18n="heading">Family offices: notícias e inteligência patrimonial</h1>
  <p class="st" data-i18n="intro">Brasil e mundo: sucessão, offshore, investimentos e filantropia. Só fontes públicas, atualização a cada 10 minutos.</p>
+ <p class="source-status" id="source-status" role="status" aria-live="polite" aria-atomic="true"></p>
  <div class="cols">
   <section><h2 data-i18n="newsHeading">Notícias</h2><input type="search" id="q" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchLabel" placeholder="Buscar (ex.: holding, trust, private equity)…" aria-label="Buscar"><div class="news" id="nw"></div></section>
   <aside>
@@ -77,7 +79,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
  <noscript data-i18n="noScript">Ative o JavaScript para ver as notícias e dados.</noscript>
 </main>
 <button class="back-to-top" id="back-to-top" type="button" data-i18n-aria-label="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>↑</button>
-<footer class="w" data-i18n="footer">© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.</footer>
+<footer class="w"><span data-i18n="footer">© Radar Family Office · Dados públicos de terceiros; sem garantia de exatidão ou disponibilidade.</span> · <a href="privacidade.html" data-i18n="privacyLink">Privacidade</a> · <a href="termos.html" data-i18n="termsLink">Termos e aviso</a></footer>
 <script>
 const I18N={
  "pt-BR":{
@@ -101,6 +103,8 @@ const I18N={
   book:"Comprar o livro ↗",bookUrl:"https://livrofamilyoffices.com.br/",
   refreshTitle:"Atualizar agora",themeTitle:"Tema",languageLabel:"Idioma",portugueseName:"Português do Brasil",englishName:"Inglês",backToTop:"Voltar ao topo",
   loading:"Carregando dados…",loadError:"Falha ao carregar dados. Tente atualizar.",unavailable:"Indisponível.",
+  sourceOffline:"fora do ar; exibindo o último dado disponível.",sourcePartial:"respondendo parcialmente",usingPreviousData:"Não foi possível atualizar; mantendo os dados anteriores.",
+  privacyLink:"Privacidade",termsLink:"Termos e aviso",
   noResults:"Nenhuma notícia encontrada.",saveNews:"Salvar notícia",removeSaved:"Remover notícia salva",
   ageNow:"agora",ageMin:"min",ageHour:"h",ageDay:"d",
   nextCheck:"próxima checagem em",filters:{todos:"Todas",fav:"★ Salvas",brasil:"🇧🇷 Brasil",global:"🌐 Global",sucessao:"Sucessão & Holding",offshore:"Offshore & Tributação",investimentos:"Investimentos",filantropia:"Filantropia & Impacto"},
@@ -130,6 +134,8 @@ const I18N={
   book:"Buy the book ↗",bookUrl:"https://livrofamilyoffices.com.br/bookfamillyoffice.html",
   refreshTitle:"Refresh now",themeTitle:"Theme",languageLabel:"Language",portugueseName:"Brazilian Portuguese",englishName:"English",backToTop:"Back to top",
   loading:"Loading data…",loadError:"Failed to load data. Please try again.",unavailable:"Unavailable.",
+  sourceOffline:"is offline; showing the last available data.",sourcePartial:"responding partially",usingPreviousData:"Update failed; keeping the previous data.",
+  privacyLink:"Privacy",termsLink:"Terms and disclaimer",
   noResults:"No news found.",saveNews:"Save article",removeSaved:"Remove saved article",
   ageNow:"just now",ageMin:"min",ageHour:"hr",ageDay:"days",
   nextCheck:"next update in",filters:{todos:"All news",fav:"★ Saved",brasil:"🇧🇷 Brazil",global:"🌐 Global",sucessao:"Succession & Holdings",offshore:"Offshore & Tax",investimentos:"Investments",filantropia:"Philanthropy & Impact"},
@@ -140,6 +146,7 @@ const I18N={
  }
 };
 const $=id=>document.getElementById(id),INT=600,LOCALE={"pt-BR":"pt-BR",en:"en-US"};
+const SOURCE_LABELS={yahoo_finance:"Yahoo Finance",bcb_sgs:"Banco Central (SGS)",google_news_rss:"Google News RSS"};
 const DATA_URL=location.hostname.endsWith(".github.io")||["localhost","127.0.0.1"].includes(location.hostname)?"data/data.json":"/api/data";
 let lang="pt-BR";try{lang=localStorage.getItem("lang")==="en"?"en":"pt-BR"}catch(e){}
 const L=()=>I18N[lang],FILTER_KEYS=Object.keys(I18N["pt-BR"].filters);
@@ -172,11 +179,22 @@ function macroDate(date){
 }
 function render(){
  if(!D)return;const s=$("q").value.toLowerCase();
+ renderSourceStatus();
  $("mc").innerHTML=(D.macro||[]).map(m=>`<div><span>${esc(L().macro[m.name]||m.name)}</span><b>${nf(m.value)} <small class="st">${macroDate(m.date)}</small></b></div>`).join("")||`<div class="st">${L().unavailable}</div>`;
  let g="";$("mk").innerHTML=(D.quotes||[]).map(q=>{let h=q.group!=g?`<div class="g">${esc(L().groups[q.group]||q.group)}</div>`:"";g=q.group;
   return h+`<div><span>${esc(L().quotes[q.name]||q.name)}</span><span><b>${nf(q.price)}</b> <span class="${q.pct>=0?"up":"dn"}">${q.pct>=0?"▲":"▼"} ${nf(q.pct)}%</span></span></div>`}).join("")||`<div class="st">${L().unavailable}</div>`;
  const ns=(D.news||[]).filter(n=>(reg=="todos"||(reg=="fav"?fav.includes(n.url):n.tags.includes(reg)))&&(!s||n.title.toLowerCase().includes(s))).slice(0,80);
  $("nw").innerHTML=ns.map(n=>`<div class="it"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<div class="meta">${n.tags.map(t=>`<span class="tag">${L().tags[t]||t}</span>`).join("")}${esc(n.source)} · ${ago(n.ts)}</div></a><button class="f ${fav.includes(n.url)?"on":""}" data-s="${esc(n.url)}" aria-label="${fav.includes(n.url)?L().removeSaved:L().saveNews}">★</button></div>`).join("")||`<p class="st" style="padding:14px">${L().noResults}</p>`;
+}
+function renderSourceStatus(){
+ const warnings=Object.entries(D.sources||{}).flatMap(([key,source])=>{
+  const label=key==="bcb_sgs"&&lang==="en"?"Central Bank (SGS)":SOURCE_LABELS[key]||key;
+  if(source.status==="offline"||source.status==="stale")return [`${label} ${L().sourceOffline}`];
+  if(source.status==="partial")return [`${label}: ${L().sourcePartial} (${source.items}/${source.expected})`];
+  return [];
+ });
+ if(loadFailed)warnings.unshift(L().usingPreviousData);
+ $("source-status").textContent=warnings.join(" ");
 }
 function updateStatus(){
  if(loadFailed){$("st").textContent=L().loadError;return}
@@ -193,7 +211,7 @@ async function load(){
   const data=await r.json();
   if(!data||!Array.isArray(data.quotes)||!Array.isArray(data.macro)||!Array.isArray(data.news))throw new Error("Formato de dados inválido");
   D=data;loadFailed=false;render();
- }catch(e){loadFailed=true;console.error("Falha ao carregar dados do radar:",e);$("st").textContent=L().loadError}
+ }catch(e){loadFailed=true;console.error("Falha ao carregar dados do radar:",e);$("st").textContent=L().loadError;if(D)renderSourceStatus()}
  finally{loading=false;left=INT;if(D&&!loadFailed)updateStatus()}
 }
 setInterval(()=>{left--;if(left<=0)load();if(D&&!loading&&!loadFailed)updateStatus()},1000);

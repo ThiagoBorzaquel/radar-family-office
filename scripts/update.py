@@ -52,15 +52,18 @@ def feed(f):
             s = (it.findtext("source") or "Google News").strip()
             if s and t.endswith(" - "+s): t = t[:-len(s)-3]
             if t and l: out.append(dict(title=t, url=l, source=s, topic=topic, region=region, ts=d.isoformat()))
-    except Exception as e: print("erro feed", topic, e)
-    return out[:30]
+    except Exception as e:
+        print("erro feed", topic, e)
+        return out[:30], False
+    return out[:30], True
 
 def collect_data():
     with ThreadPoolExecutor(12) as ex:
         quotes = [q for q in ex.map(quote, QUOTES) if q]
         macro = [m for m in ex.map(bcb, BCB) if m]
         news, seen = [], {}
-        for lst in ex.map(feed, FEEDS):
+        feed_results = list(ex.map(feed, FEEDS))
+        for lst, _ in feed_results:
             for n in lst:
                 k = n["title"].lower()[:60]
                 if k in seen:
@@ -70,8 +73,20 @@ def collect_data():
                 seen[k] = n
                 news.append(n)
     news.sort(key=lambda n: n["ts"], reverse=True)
-    return dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(), quotes=quotes,
-                macro=macro, news=news[:200])
+    updated = dt.datetime.now(dt.timezone.utc).isoformat()
+    successful_feeds = sum(1 for _, succeeded in feed_results if succeeded)
+
+    def source_status(items, expected):
+        return "ok" if items == expected else "partial" if items else "offline"
+
+    return dict(updated=updated, quotes=quotes, macro=macro, news=news[:200], sources={
+        "yahoo_finance": {"status": source_status(len(quotes), len(QUOTES)), "items": len(quotes),
+                          "expected": len(QUOTES), "updated": updated},
+        "bcb_sgs": {"status": source_status(len(macro), len(BCB)), "items": len(macro),
+                    "expected": len(BCB), "updated": updated},
+        "google_news_rss": {"status": source_status(successful_feeds, len(FEEDS)), "items": len(news),
+                            "expected": len(FEEDS), "updated": updated},
+    })
 
 def main():
     data = collect_data()
